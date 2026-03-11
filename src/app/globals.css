@@ -1,15 +1,6 @@
-@import "tailwindcss";
-
-@theme inline {
-  --font-sans: var(--font-dm-sans);
-  --font-display: var(--font-syne);
-  --color-background: #050505;
-  --color-foreground: #fafafa;
-  --color-muted: #71717a;
-  --color-border: #27272a;
-  --color-accent: #3b82f6;
-  --color-accent-muted: rgba(59, 130, 246, 0.15);
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: #050505;

@@ -45,22 +45,30 @@ export function Services() {
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useLayoutEffect(() => {
-    if (expandedId === null) return;
-
-    const index = services.findIndex((s) => s.id === expandedId);
-    const panel = panelRefs.current[index];
-    if (!panel) return;
-
-    const content = panel.querySelector("[data-panel-content]");
-    const desc = panel.querySelector("[data-panel-desc]");
-    if (!content || !desc) return;
-
-    gsap.fromTo(
-      content,
-      { height: 0, opacity: 0 },
-      { height: "auto", opacity: 1, duration: 0.4, ease: "power2.out" }
-    );
-    gsap.fromTo(desc, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, delay: 0.15 });
+    services.forEach((service, i) => {
+      const panel = panelRefs.current[i];
+      if (!panel) return;
+      const content = panel.querySelector<HTMLElement>("[data-panel-content]");
+      const desc = panel.querySelector<HTMLElement>("[data-panel-desc]");
+      if (!content) return;
+      const isExpanded = expandedId === service.id;
+      gsap.to(content, {
+        height: isExpanded ? "auto" : 0,
+        opacity: isExpanded ? 1 : 0,
+        duration: 0.35,
+        ease: "power2.out",
+        overwrite: true,
+      });
+      if (desc) {
+        gsap.to(desc, {
+          y: isExpanded ? 0 : 10,
+          opacity: isExpanded ? 1 : 0,
+          duration: 0.25,
+          delay: isExpanded ? 0.1 : 0,
+          ease: "power2.out",
+        });
+      }
+    });
   }, [expandedId]);
 
   return (
@@ -111,13 +119,7 @@ export function Services() {
                 </div>
               </div>
 
-              <div
-                data-panel-content
-                className="overflow-hidden"
-                style={{
-                  height: expandedId === service.id ? "auto" : 0,
-                }}
-              >
+              <div data-panel-content className="overflow-hidden" style={{ height: 0 }}>
                 <div
                   data-panel-desc
                   className="border-t border-zinc-800 px-6 sm:px-8 py-5 bg-zinc-950/50"
